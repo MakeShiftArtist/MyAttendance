@@ -3,5 +3,20 @@ import { render } from "solid-js/web";
 
 import "./styles.css";
 import App from "./routes/App";
+import { SupabaseProvider } from "./state/supabase";
+import { createClient } from "@supabase/supabase-js";
 
-render(() => <App />, document.getElementById("root") as HTMLElement);
+console.log(import.meta.env);
+export const client = createClient(
+	import.meta.env["VITE_SUPABASE_URL"]!,
+	import.meta.env["VITE_SUPABASE_KEY"]!
+);
+
+render(
+	() => (
+		<SupabaseProvider client={client}>
+			<App />
+		</SupabaseProvider>
+	),
+	document.getElementById("root")!
+);

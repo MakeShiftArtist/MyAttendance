@@ -1,12 +1,17 @@
-import LoginMenu from "../components/LoginMenu";
-import { Show } from "solid-js";
-
-
+import { Show, createSignal } from "solid-js";
+import Greeting from "./Greeting";
+import { Login } from "./Login";
 
 function App() {
+	const [loggedIn, _setLoggedIn] = createSignal(false);
+
 	return (
-		<Show when={store}
-	)
+		<Show when={!loggedIn()} fallback={<Greeting />}>
+			<div>{"Hello World"}</div>
+			<Login />
+			{"Not Logged In"}
+		</Show>
+	);
 }
 
 export default App;
