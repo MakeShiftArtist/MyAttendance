@@ -1,4 +1,4 @@
-import { SupabaseClient } from "@supabase/supabase-js";
+import { SupabaseClient, createClient } from "@supabase/supabase-js";
 import { Component, JSX, createContext, useContext } from "solid-js";
 
 interface Props {
@@ -6,7 +6,12 @@ interface Props {
 	children?: JSX.Element;
 }
 
-export const SupabaseContext = createContext<SupabaseClient>();
+export const SupabaseContext = createContext<SupabaseClient>(
+	createClient(
+		import.meta.env["VITE_SUPABASE_URL"]!,
+		import.meta.env["VITE_SUPABASE_KEY"]!
+	)
+);
 
 export const SupabaseProvider: Component<Props> = (props) => {
 	return (

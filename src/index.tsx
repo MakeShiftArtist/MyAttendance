@@ -3,10 +3,10 @@ import { render } from "solid-js/web";
 
 import "./styles.css";
 import App from "./routes/App";
-import { SupabaseProvider } from "./state/supabase";
+import { SupabaseProvider } from "./hooks/useSupabase";
 import { createClient } from "@supabase/supabase-js";
 
-console.log(import.meta.env);
+// console.log(import.meta.env);
 export const client = createClient(
 	import.meta.env["VITE_SUPABASE_URL"]!,
 	import.meta.env["VITE_SUPABASE_KEY"]!

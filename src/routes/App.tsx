@@ -1,16 +1,16 @@
-import { Show, createSignal } from "solid-js";
-import Greeting from "./Greeting";
+// import { Show, createSignal } from "solid-js";
+import { SplashScreen } from "./Splash";
 import { Login } from "./Login";
+import { Router, Route } from "@solidjs/Router";
+import { SignUp } from "./SignUp";
 
 function App() {
-	const [loggedIn, _setLoggedIn] = createSignal(false);
-
 	return (
-		<Show when={!loggedIn()} fallback={<Greeting />}>
-			<div>{"Hello World"}</div>
-			<Login />
-			{"Not Logged In"}
-		</Show>
+		<Router>
+			<Route path="/" component={SplashScreen} />
+			<Route path="/login" component={Login} />
+			<Route path="/signup" component={SignUp} />
+		</Router>
 	);
 }
 
