@@ -1,69 +1,66 @@
+import { SignInWithPasswordCredentials } from "@supabase/supabase-js";
 import { useSupabase } from "../hooks/useSupabase.tsx";
 import Card from "./Card.tsx";
-import { createResource, createSignal } from "solid-js";
-
-const tryLogin = async (data: { email: string; password: string }) => {
-	let res = await useSupabase().auth.signInWithPassword({
-		email: data.email,
-		password: data.password,
-	});
-	return res;
-};
+import { createSignal } from "solid-js";
+import { useNavigate } from "@solidjs/router";
+import { TextInput } from "./TextInput.tsx";
 
 function LoginMenu() {
 	const [email, setEmail] = createSignal("");
 	const [password, setPassword] = createSignal("");
 
+	const SUBMIT = async (e: Event) => {
+		e.preventDefault();
+
+		let form: SignInWithPasswordCredentials = {
+			email: email(),
+			password: password(),
+		};
+
+		let res = await useSupabase().auth.signInWithPassword(form);
+
+		if (res.error) {
+			console.log(res.error);
+			alert(res.error.message);
+		} else if (res.data) {
+			res.data.session?.access_token;
+			alert("Sign Up Successful");
+			let navigate = useNavigate();
+			navigate("/");
+		}
+	};
+
 	return (
 		<Card>
-			<form
-				onSubmit={async (e) => {
-					e.preventDefault();
-
-					let form = { email: email(), password: password() };
-
-					const [data] = createResource(form, tryLogin);
-
-					let response = data();
-					if (response?.error) {
-						let error = response.error;
-						console.log(error.message);
-						console.log(error.name);
-					} else if (response?.data) {
-						let session = response.data.session;
-						let expires_at = session.expires_at;
-						let refresh_token = session.refresh_token;
-						let access_token = session.access_token;
-						localStorage.setItem("user_token", access_token);
-						localStorage.setItem("refresh_token", refresh_token);
-						localStorage.setItem("expires_at", `${expires_at}`); // in seconds (expires_in);
-					}
-				}}
-				class="bg-blue-500"
-			>
+			<h2 class="text-2xl font-bold text-gray-900 mb-4">Login</h2>
+			<form onSubmit={SUBMIT} class="flex flex-col">
 				<label for="email">
 					Email
 					<br />
 				</label>
-				<input
+				<TextInput
 					type="email"
 					name="email"
 					placeholder="your@email.com"
-					value={email()}
 					onInput={(e) => setEmail(e.currentTarget.value)}
 				/>
-				<br></br>
 				<label for="password">
 					Password
 					<br />
 				</label>
-				<input
+				<TextInput
 					type="password"
 					name="password"
-					placeholder="password"
-					value={password()}
+					placeholder="Enter password"
 					onInput={(e) => setPassword(e.currentTarget.value)}
 				/>
+				<label
+					for="remember-me"
+					class="text-sm text-gray-900 cursor-pointer"
+				>
+					<input type="checkbox" id="remember-me" class="mr-2" />
+					Remember me
+				</label>
 				<br></br>
 				<button type="submit">Login</button>
 			</form>

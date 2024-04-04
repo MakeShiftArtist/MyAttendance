@@ -5,6 +5,7 @@ export function SplashScreen() {
 			<a href="/login">Login</a>
 			<br />
 			<a href="/signup">Sign Up</a>
+			<a href="not-found">Not Found</a>
 		</>
 	);
 }
