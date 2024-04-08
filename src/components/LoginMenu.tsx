@@ -4,6 +4,8 @@ import Card from "./Card.tsx";
 import { createSignal } from "solid-js";
 import { useNavigate } from "@solidjs/router";
 import { TextInput } from "./TextInput.tsx";
+import { Title } from "./Title.tsx";
+import { Button } from "./Button.tsx";
 
 function LoginMenu() {
 	const [email, setEmail] = createSignal("");
@@ -31,8 +33,8 @@ function LoginMenu() {
 	};
 
 	return (
-		<Card>
-			<h2 class="text-2xl font-bold text-gray-900 mb-4">Login</h2>
+		<Card color="bg-primary">
+			<Title>Login</Title>
 			<form onSubmit={SUBMIT} class="flex flex-col">
 				<label for="email">
 					Email
@@ -61,8 +63,11 @@ function LoginMenu() {
 					<input type="checkbox" id="remember-me" class="mr-2" />
 					Remember me
 				</label>
-				<br></br>
-				<button type="submit">Login</button>
+				<Button type="submit">Login</Button>
+				{"Don't have an account? "}
+				<a href="/signup" class="underline text-white">
+					Signup here
+				</a>
 			</form>
 		</Card>
 	);

@@ -1,50 +1,62 @@
 import { createSignal } from "solid-js";
 import { useSupabase } from "../hooks/useSupabase";
+import { TextInput } from "../components/TextInput";
+import Card from "../components/Card";
+import { Title } from "../components/Title";
+import { Button } from "../components/Button";
 
 export function SignUp() {
 	const [email, setEmail] = createSignal("");
 	const [password, setPassword] = createSignal("");
-	return (
-		<>
-			<h1>Sign Up</h1>
-			<form
-				onSubmit={async (e) => {
-					e.preventDefault();
-					let res = await useSupabase().auth.signUp({
-						email: email(),
-						password: password(),
-					});
 
-					if (res.error) {
-						console.log(res.error);
-						alert(res.error.message);
-					} else if (res.data) {
-						res.data.session?.access_token &&
-							alert("Sign Up Successful");
-						window.location.href = "/";
-					}
-				}}
-				class="bg-blue-500"
-			>
-				<label for="email">Email</label>
-				<input
-					type="email"
-					name="email"
-					id="email"
-					value={email()}
-					onInput={(e) => setEmail(e.currentTarget.value)}
-				/>
-				<label for="password">Password</label>
-				<input
-					type="password"
-					name="password"
-					id="password"
-					value={password()}
-					onInput={(e) => setPassword(e.currentTarget.value)}
-				/>
-				<button type="submit">Sign Up</button>
-			</form>
-			<a href="/login">Login</a>
-		</>
+	return (
+		<div class="bg-background">
+			<Card color="bg-primary">
+				<Title>Sign Up</Title>
+				<form
+					class="flex flex-col"
+					onSubmit={async (e) => {
+						e.preventDefault();
+						let res = await useSupabase().auth.signUp({
+							email: email(),
+							password: password(),
+						});
+
+						if (res.error) {
+							console.log(res.error);
+							alert(res.error.message);
+						} else if (res.data) {
+							res.data.session?.access_token &&
+								alert("Sign Up Successful");
+							window.location.href = "/";
+						}
+					}}
+				>
+					<label for="email">Email</label>
+					<TextInput
+						type="email"
+						name="email"
+						id="email"
+						value={email()}
+						placeholder="your@email.com"
+						onInput={(e) => setEmail(e.currentTarget.value)}
+					/>
+					<label for="password">Password</label>
+					<TextInput
+						type="password"
+						name="password"
+						id="password"
+						value={password()}
+						placeholder="your password"
+						onInput={(e) => setPassword(e.currentTarget.value)}
+					/>
+					<Button type="submit">Sign Up</Button>
+				</form>
+				{"Already have an account? "}
+				<a href="/login" class="underline text-white">
+					Login here
+				</a>
+			</Card>
+		</div>
 	);
 }

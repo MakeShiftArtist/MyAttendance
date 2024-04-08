@@ -6,6 +6,10 @@ import { SignUp } from "./SignUp";
 import { NotFound } from "./NotFound";
 
 function App() {
+	let root = document.getElementById("root")!;
+	let currentTheme = localStorage.getItem("theme") ?? "dark";
+	root.classList.add(currentTheme);
+
 	return (
 		<Router>
 			<Route path="/" component={SplashScreen} />

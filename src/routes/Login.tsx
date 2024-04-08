@@ -3,8 +3,12 @@ import LoginMenu from "../components/LoginMenu";
 export function Login() {
 	return (
 		<>
-			<LoginMenu />
-			<a href="/">Home</a>
+			<div class="dark:bg-background">
+				<LoginMenu />
+				<a href="/" class="hover:underline text-white">
+					Home
+				</a>
+			</div>
 		</>
 	);
 }

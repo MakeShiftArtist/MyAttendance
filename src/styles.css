@@ -1,7 +1,24 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
 
 :root {
 	font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+	:root {
+		--text: #061412;
+		--background: #ebf9f8;
+		--primary: #0965c8;
+		--secondary: #4504af;
+		--accent: #8d33a3;
+	}
+	.dark {
+		--text: #ebf9f7;
+		--background: #061514;
+		--primary: #3994f6;
+		--secondary: #9150fb;
+		--accent: #b45bcb;
+	}
 }
