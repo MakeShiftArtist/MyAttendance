@@ -1,7 +1,7 @@
 // import { Show, createSignal } from "solid-js";
 import { SplashScreen } from "./Splash";
 import { Login } from "./Login";
-import { Router, Route, useNavigate } from "@solidjs/router";
+import { Router, Route } from "@solidjs/router";
 import { SignUp } from "./SignUp";
 import { NotFound } from "./NotFound";
 import { useSupabase } from "solid-supabase";
