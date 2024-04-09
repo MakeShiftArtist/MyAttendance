@@ -5,9 +5,9 @@ export function Login() {
 		<>
 			<div class="dark:bg-background">
 				<LoginMenu />
-				<a href="/" class="hover:underline text-white">
+				{/* <a href="/" class="hover:underline text-white">
 					Home
-				</a>
+				</a> */}
 			</div>
 		</>
 	);

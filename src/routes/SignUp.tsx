@@ -1,13 +1,15 @@
 import { createSignal } from "solid-js";
-import { useSupabase } from "../hooks/useSupabase";
+import { useSupabase } from "solid-supabase";
 import { TextInput } from "../components/TextInput";
 import Card from "../components/Card";
 import { Title } from "../components/Title";
 import { Button } from "../components/Button";
+import { useNavigate } from "@solidjs/router";
 
 export function SignUp() {
 	const [email, setEmail] = createSignal("");
 	const [password, setPassword] = createSignal("");
+	const navigate = useNavigate();
 
 	return (
 		<div class="bg-background">
@@ -23,12 +25,21 @@ export function SignUp() {
 						});
 
 						if (res.error) {
-							console.log(res.error);
+							console.error(res.error);
 							alert(res.error.message);
 						} else if (res.data) {
-							res.data.session?.access_token &&
-								alert("Sign Up Successful");
-							window.location.href = "/";
+							const session = res.data.session;
+							if (session) {
+								localStorage.setItem(
+									"access_token",
+									session.access_token
+								);
+								localStorage.setItem(
+									"refresh_token",
+									session.refresh_token
+								);
+							}
+							navigate("/");
 						}
 					}}
 				>
@@ -52,6 +63,7 @@ export function SignUp() {
 					/>
 					<Button type="submit">Sign Up</Button>
 				</form>
+				<br />
 				{"Already have an account? "}
 				<a href="/login" class="underline text-white">
 					Login here

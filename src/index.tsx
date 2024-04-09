@@ -3,7 +3,7 @@ import { render } from "solid-js/web";
 
 import "./styles.css";
 import App from "./routes/App";
-import { SupabaseProvider } from "./hooks/useSupabase";
+import { SupabaseProvider } from "solid-supabase";
 import { createClient } from "@supabase/supabase-js";
 
 // console.log(import.meta.env);

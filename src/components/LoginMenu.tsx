@@ -1,5 +1,5 @@
 import { SignInWithPasswordCredentials } from "@supabase/supabase-js";
-import { useSupabase } from "../hooks/useSupabase.tsx";
+import { useSupabase } from "solid-supabase";
 import Card from "./Card.tsx";
 import { createSignal } from "solid-js";
 import { useNavigate } from "@solidjs/router";
@@ -10,6 +10,7 @@ import { Button } from "./Button.tsx";
 function LoginMenu() {
 	const [email, setEmail] = createSignal("");
 	const [password, setPassword] = createSignal("");
+	const navigate = useNavigate();
 
 	const SUBMIT = async (e: Event) => {
 		e.preventDefault();
@@ -19,15 +20,22 @@ function LoginMenu() {
 			password: password(),
 		};
 
+		// localStorage.setItem("access_token", "foobar");
+		// localStorage.setItem("refresh_token", "yinkies");
+		// console.log("Sign Up Successful");
+		// navigate("/");
+
 		let res = await useSupabase().auth.signInWithPassword(form);
 
 		if (res.error) {
 			console.log(res.error);
 			alert(res.error.message);
 		} else if (res.data) {
-			res.data.session?.access_token;
-			alert("Sign Up Successful");
-			let navigate = useNavigate();
+			let session = res.data.session;
+			localStorage.setItem("access_token", session.access_token);
+			localStorage.setItem("refresh_token", session.refresh_token);
+
+			console.log("Sign Up Successful");
 			navigate("/");
 		}
 	};
@@ -64,11 +72,12 @@ function LoginMenu() {
 					Remember me
 				</label>
 				<Button type="submit">Login</Button>
-				{"Don't have an account? "}
-				<a href="/signup" class="underline text-white">
-					Signup here
-				</a>
 			</form>
+			<br />
+			{"Don't have an account? "}
+			<a href="/signup" class="underline text-white">
+				Signup here
+			</a>
 		</Card>
 	);
 }
