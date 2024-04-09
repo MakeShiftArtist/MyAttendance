@@ -20,11 +20,6 @@ function LoginMenu() {
 			password: password(),
 		};
 
-		// localStorage.setItem("access_token", "foobar");
-		// localStorage.setItem("refresh_token", "yinkies");
-		// console.log("Sign Up Successful");
-		// navigate("/");
-
 		let res = await useSupabase().auth.signInWithPassword(form);
 
 		if (res.error) {
