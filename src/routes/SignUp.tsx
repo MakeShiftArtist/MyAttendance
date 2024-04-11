@@ -1,5 +1,5 @@
 import { createSignal } from "solid-js";
-import { useSupabase } from "solid-supabase";
+import { useSupabaseAuth } from "solid-supabase";
 import { TextInput } from "../components/TextInput";
 import Card from "../components/Card";
 import { Title } from "../components/Title";
@@ -11,6 +11,8 @@ export function SignUp() {
 	const [password, setPassword] = createSignal("");
 	const navigate = useNavigate();
 
+	const auth = useSupabaseAuth();
+
 	return (
 		<div class="bg-background">
 			<Card color="bg-primary">
@@ -19,13 +21,13 @@ export function SignUp() {
 					class="flex flex-col"
 					onSubmit={async (e) => {
 						e.preventDefault();
-						let res = await useSupabase().auth.signUp({
+						let res = await auth.signUp({
 							email: email(),
 							password: password(),
 						});
 
 						if (res.error) {
-							console.error(res.error);
+							console.error(JSON.stringify(res.error, null, 2));
 							alert(res.error.message);
 						} else if (res.data) {
 							const session = res.data.session;
@@ -38,8 +40,9 @@ export function SignUp() {
 									"refresh_token",
 									session.refresh_token
 								);
+							} else {
+								navigate("/login");
 							}
-							navigate("/");
 						}
 					}}
 				>

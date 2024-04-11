@@ -8,17 +8,17 @@
 
 @layer base {
 	:root {
-		--text: #061412;
-		--background: #ebf9f8;
-		--primary: #0965c8;
-		--secondary: #4504af;
-		--accent: #8d33a3;
+		--text: #0f0e11;
+		--background: #f9f9fb;
+		--primary: #271867;
+		--secondary: #a89cdd;
+		--accent: #401ddd;
 	}
 	.dark {
 		--text: #ebf9f7;
 		--background: #061514;
-		--primary: #3994f6;
-		--secondary: #9150fb;
-		--accent: #b45bcb;
+		--primary: #a698e7;
+		--secondary: #2e2263;
+		--accent: #4522e2;
 	}
 }
