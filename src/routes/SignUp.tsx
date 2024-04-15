@@ -3,7 +3,7 @@ import { useSupabaseAuth } from "solid-supabase";
 import { TextInput } from "../components/TextInput";
 import Card from "../components/Card";
 import { Title } from "../components/Title";
-import { Button } from "../components/Button";
+import { Button } from "../components/Buttons";
 import { useNavigate } from "@solidjs/router";
 
 export function SignUp() {
@@ -15,7 +15,7 @@ export function SignUp() {
 
 	return (
 		<div class="bg-background">
-			<Card color="bg-primary">
+			<Card color="bg-accent">
 				<Title>Sign Up</Title>
 				<form
 					class="flex flex-col"

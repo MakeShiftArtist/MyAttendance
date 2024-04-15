@@ -1,15 +1,20 @@
 // import { ToggleSwitch } from "../components/ToggleSwitch";
+import { A } from "@solidjs/router";
+import { Menu } from "../components/Navbar";
 
 export function SplashScreen() {
 	return (
-		<>
-			<h1>Splash</h1>
-			{/* <ToggleSwitch off_icon="☀️" on_icon="🌙" /> */}
-			<a href="/login">Login</a>
+		<div class="bg-background h-[100vh] m-0 text-white text-center">
+			<title>Splash</title>
+			<h1 class="text-4xl text-primary">Splash</h1>
+			<Menu />
+			<A href="/login">Login</A>
 			<br />
-			<a href="/signup">Sign Up</a>
+			<A href="/signup">Sign Up</A>
 			<br />
-			<a href="not-found">Not Found</a>
-		</>
+			<A class="text-white hover:underline" href="not-found">
+				Not Found
+			</A>
+		</div>
 	);
 }

@@ -5,7 +5,7 @@ import { createSignal } from "solid-js";
 import { useNavigate } from "@solidjs/router";
 import { TextInput } from "../components/TextInput.tsx";
 import { Title } from "../components/Title.tsx";
-import { Button } from "../components/Button.tsx";
+import { Button } from "../components/Buttons.tsx";
 
 export function Login() {
 	const [email, setEmail] = createSignal("");

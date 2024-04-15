@@ -5,20 +5,35 @@ import { Router, Route } from "@solidjs/router";
 import { SignUp } from "./SignUp";
 import { NotFound } from "./NotFound";
 import { useSupabase } from "solid-supabase";
+import { AuthConfig, ThemeConfig } from "../state/config";
 
 function App() {
-	let root = document.getElementById("root")!;
-	let currentTheme = localStorage.getItem("theme") ?? "dark";
+	// Set themes
+	const root = document.getElementById("root")!;
+	const currentTheme = ThemeConfig.getTheme();
 	root.classList.add(currentTheme);
-	let access = localStorage.getItem("access_token");
-	let refresh = localStorage.getItem("refresh_token");
 
-	if (access && refresh) {
-		useSupabase().auth.setSession({
-			access_token: access,
-			refresh_token: refresh,
+	const supabase = useSupabase();
+	const { access_token, refresh_token } = AuthConfig.getSession();
+
+	if (access_token && refresh_token) {
+		supabase.auth.setSession({
+			access_token,
+			refresh_token,
 		});
 	}
+
+	supabase.auth.onAuthStateChange((event, session) => {
+		console.log("onAuthStateChange", event, session);
+
+		if (session) {
+			AuthConfig.setSession(session);
+		}
+
+		if (event === "SIGNED_OUT") {
+			AuthConfig.clearSession();
+		}
+	});
 
 	return (
 		<Router>
