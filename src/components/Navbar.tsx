@@ -1,19 +1,30 @@
 export function Menu() {
+	// <label class="hamburger">
+	// 	<input type="checkbox" />
+	// 	<svg viewBox="0 0 32 32">
+	// 		<path
+	// 			class="line line-top-bottom"
+	// 			d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"
+	// 		></path>
+	// 		<path class="line" d="M7 16 27 16"></path>
+	// 	</svg>
+	// </label>
+
 	return (
 		// Hamburger
-		<label class="cursor-pointer">
+		<label class="cursor-pointer absolute top-4 right-4">
 			{/* // Hamburger Input */}
-			<input type="checkbox" class="hidden checked:rotate-[-45deg]" />
+			<input type="checkbox" class="hidden peer" />
 			<svg
 				viewBox="0 0 32 32"
-				class="h-[3em] transition-transform duration-500 ease-in-out"
+				class="h-[3em] transition-transform duration-[400ms] ease-in-out peer-checked:rotate-[-45deg] peer-checked:[stroke-dasharray:20_300] peer-checked:[stroke-dashoffset:-32.42]"
 			>
 				<path
-					class="fill-none stroke-white [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:3]"
+					class="fill-none stroke-white [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:3] transition-stroke-array-offset duration-[400ms] ease-in-out [stroke-dasharray:12_63] peer-checked:rotate-[-45deg] peer-checked:[stroke-dasharray:20_300] peer-checked:[stroke-dashoffset:-32.42]"
 					d="M27 10 13 10C10.8 10 9 8.2 9 6 9 3.5 10.8 2 13 2 15.2 2 17 3.8 17 6L17 26C17 28.2 18.8 30 21 30 23.2 30 25 28.2 25 26 25 23.8 23.2 22 21 22L7 22"
 				></path>
 				<path
-					class="fill-none stroke-white stroke-linecap-round [stroke-width:3] [transition:stroke-dasharray_600ms_cubic-bezier(0.4,_0,_0.2,_1)] ease-in-out"
+					class="fill-none stroke-white [stroke-linecap:round] [stroke-linejoin:round] [stroke-width:3] transition-stroke-array-offset duration-[400ms] ease-in-out"
 					d="M7 16 27 16"
 				></path>
 			</svg>

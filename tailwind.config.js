@@ -27,6 +27,10 @@ module.exports = {
 				secondary: "var(--secondary)",
 				accent: "var(--accent)",
 			},
+			transitionProperty: {
+				"stroke-array-offset":
+					"stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1), stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);",
+			},
 		},
 	},
 
