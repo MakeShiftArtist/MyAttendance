@@ -22,7 +22,7 @@ export class AuthConfig {
 type ColorTheme = "light" | "dark";
 
 export class ThemeConfig {
-	public static readonly DEFAULT = "dark";
+	public static readonly DEFAULT: ColorTheme = "dark";
 
 	public static setTheme(theme: ColorTheme) {
 		localStorage.setItem("theme", theme);

@@ -38,8 +38,8 @@ export function Login() {
 	};
 
 	return (
-		<div class="bg-background">
-			<Card color="bg-accent">
+		<div class="bg-background text-text">
+			<Card color="bg-secondary">
 				<Title>Login</Title>
 				<form onSubmit={SUBMIT} class="flex flex-col">
 					<label for="email">
@@ -62,13 +62,6 @@ export function Login() {
 						placeholder="Enter password"
 						onInput={(e) => setPassword(e.currentTarget.value)}
 					/>
-					<label
-						for="remember-me"
-						class="text-sm text-gray-900 cursor-pointer"
-					>
-						<input type="checkbox" id="remember-me" class="mr-2" />
-						Remember me
-					</label>
 					<Button type="submit">Login</Button>
 				</form>
 				<br />
