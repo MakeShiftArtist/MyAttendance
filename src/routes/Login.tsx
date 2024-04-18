@@ -7,7 +7,7 @@ import { TextInput } from "../components/TextInput.tsx";
 import { Title } from "../components/Title.tsx";
 import { Button } from "../components/Buttons.tsx";
 
-export function Login() {
+export function LoginPage() {
 	const [email, setEmail] = createSignal("");
 	const [password, setPassword] = createSignal("");
 	const navigate = useNavigate();
@@ -74,4 +74,4 @@ export function Login() {
 	);
 }
 
-export default Login;
+export default LoginPage;

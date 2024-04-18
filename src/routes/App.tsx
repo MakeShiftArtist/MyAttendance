@@ -1,11 +1,12 @@
 // import { Show, createSignal } from "solid-js";
-import { SplashScreen } from "./Splash";
-import { Login } from "./Login";
+import { Dashboard } from "./Splash";
+import { LoginPage } from "./Login";
 import { Router, Route } from "@solidjs/router";
-import { SignUp } from "./SignUp";
-import { NotFound } from "./NotFound";
+import { SignUpPage } from "./SignUp";
+import { NotFoundPage } from "./NotFound";
 import { useSupabase } from "solid-supabase";
 import { AuthConfig, ThemeConfig } from "../state/config";
+import { StudentsPage } from "./Students";
 
 function App() {
 	// Set themes
@@ -37,10 +38,11 @@ function App() {
 
 	return (
 		<Router>
-			<Route path="/" component={SplashScreen} />
-			<Route path="/login" component={Login} />
-			<Route path="/signup" component={SignUp} />
-			<Route path="*404" component={NotFound} />
+			<Route path="/" component={Dashboard} />
+			<Route path="/students" component={StudentsPage} />
+			<Route path="/login" component={LoginPage} />
+			<Route path="/signup" component={SignUpPage} />
+			<Route path="*404" component={NotFoundPage} />
 		</Router>
 	);
 }

@@ -6,7 +6,7 @@ import { Title } from "../components/Title";
 import { Button } from "../components/Buttons";
 import { useNavigate } from "@solidjs/router";
 
-export function SignUp() {
+export function SignUpPage() {
 	const [email, setEmail] = createSignal("");
 	const [password, setPassword] = createSignal("");
 	const navigate = useNavigate();
