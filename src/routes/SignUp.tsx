@@ -14,7 +14,7 @@ export function SignUpPage() {
 	const auth = useSupabaseAuth();
 
 	return (
-		<div class="bg-background text-text">
+		<div class="bg-background-100 text-text">
 			<Card color="bg-secondary">
 				<Title>Sign Up</Title>
 				<form
@@ -75,3 +75,5 @@ export function SignUpPage() {
 		</div>
 	);
 }
+
+export default SignUpPage;

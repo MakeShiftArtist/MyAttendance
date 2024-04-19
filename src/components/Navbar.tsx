@@ -1,6 +1,7 @@
 import { A } from "@solidjs/router";
 import { createResource } from "solid-js";
 import { useSupabaseAuth } from "solid-supabase";
+import { DefaultProfilePictureIcon, HamburgerMenu } from "../assets/icons";
 
 export function Menu() {
 	// <label class="hamburger">
@@ -38,6 +39,7 @@ export function Menu() {
 
 export function UserMenu() {
 	const auth = useSupabaseAuth();
+
 	const [email] = createResource(async () => {
 		const user = await auth.getUser();
 		if (user.data.user?.email) {
@@ -62,11 +64,7 @@ export function UserMenu() {
 				}}
 			>
 				<span class="sr-only">Open user menu</span>
-				<img
-					class="w-8 h-8 rounded-full"
-					src="src\assets\default-profile-pic.png"
-					alt="user photo"
-				/>
+				<DefaultProfilePictureIcon />
 			</button>
 			<div
 				class="z-50 hidden my-4 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 absolute right-4 top-12"
@@ -81,39 +79,31 @@ export function UserMenu() {
 					</span>
 				</div>
 				<ul class="py-2" aria-labelledby="user-menu-button ">
-					<li>
-						<A
-							href="/profile"
-							class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
-						>
-							Profile
-						</A>
-					</li>
-					<li class="p-2 m-2">
-						<A
-							href="/settings"
-							class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
-						>
-							Settings
-						</A>
-					</li>
-					<li>
-						<A
-							href="/login"
-							class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
-						>
-							Sign out
-						</A>
-					</li>
+					<ProfileMenuItem href="/profile" text="Profile" />
+					<ProfileMenuItem href="/settings" text="Settings" />
+					<ProfileMenuItem href="/logout" text="Log Out" />
 				</ul>
 			</div>
 		</>
 	);
 }
 
+function ProfileMenuItem(props: { href: string; text: string }) {
+	return (
+		<li class="mt-1">
+			<A
+				href={props.href}
+				class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+			>
+				{props.text}
+			</A>
+		</li>
+	);
+}
+
 export function Navbar() {
 	return (
-		<div class="bg-background m-0 text-text text-center flex flex-col">
+		<div class="w-full bg-background-100 m-0 text-text-950 text-center flex flex-col">
 			<nav class="bg-secondary text-text">
 				<div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
 					<A
@@ -133,7 +123,7 @@ export function Navbar() {
 						<button
 							data-collapse-toggle="navbar-user"
 							type="button"
-							class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm rounded-lg md:hidden hover:bg-secondary focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:focus:ring-gray-600"
+							class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm rounded-lg md:hidden hover:outline-none hover:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:focus:ring-gray-600"
 							aria-controls="navbar-user"
 							aria-expanded="false"
 							onClick={() => {
@@ -143,21 +133,7 @@ export function Navbar() {
 							}}
 						>
 							<span class="sr-only">Open main menu</span>
-							<svg
-								class="w-5 h-5"
-								aria-hidden="true"
-								xmlns="http://www.w3.org/2000/svg"
-								fill="none"
-								viewBox="0 0 17 14"
-							>
-								<path
-									stroke="currentColor"
-									stroke-linecap="round"
-									stroke-linejoin="round"
-									stroke-width="2"
-									d="M1 1h15M1 7h15M1 13h15"
-								/>
-							</svg>
+							<HamburgerMenu />
 						</button>
 						<UserMenu />
 					</div>
@@ -165,36 +141,26 @@ export function Navbar() {
 						class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1"
 						id="navbar-user"
 					>
-						<ul class="flex flex-col font-medium p-4 md:p-0 mt-4 border rounded-lg md:space-x-8 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0">
-							<li>
-								<A
-									href="/"
-									class="block py-2 px-3 text-white rounded md:bg-transparent md:p-2 hover:bg-primary hover:text-text"
-									aria-current="page"
-								>
-									Home
-								</A>
-							</li>
-							<li>
-								<A
-									href="/attendance"
-									class="block py-2 px-3 text-white rounded md:bg-transparent md:p-2 hover:bg-primary hover:text-text"
-								>
-									Attendance
-								</A>
-							</li>
-							<li>
-								<A
-									href="/students"
-									class="block py-2 px-3 text-white rounded md:bg-transparent md:p-2 hover:bg-primary hover:text-text"
-								>
-									Students
-								</A>
-							</li>
+						<ul class="flex flex-col font-medium p-1 md:p-1 border rounded-lg md:space-x-4 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0">
+							<NavMenuItem href="/" text="Home" />
+							<NavMenuItem href="/attendance" text="Attendance" />
+							<NavMenuItem href="/students" text="Students" />
 						</ul>
 					</div>
 				</div>
 			</nav>
 		</div>
+	);
+}
+function NavMenuItem(props: { href: string; text: string }) {
+	return (
+		<li>
+			<A
+				href={props.href}
+				class="block py-2 px-3 text-white rounded md:bg-background-300 md:p-2 hover:bg-primary-800 hover:text-text"
+			>
+				{props.text}
+			</A>
+		</li>
 	);
 }
