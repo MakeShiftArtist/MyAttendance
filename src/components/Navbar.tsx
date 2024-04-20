@@ -52,7 +52,7 @@ export function UserMenu() {
 		<>
 			<button
 				type="button"
-				class="flex text-sm bg-gray-700 rounded-full md:me-0 hover:ring-2 focus:ring-gray-300 dark:focus:ring-gray-600"
+				class="flex text-sm rounded-full md:me-0 lg:size-20"
 				id="user-menu-button"
 				aria-expanded="false"
 				data-dropdown-toggle="user-dropdown"
@@ -64,7 +64,7 @@ export function UserMenu() {
 				}}
 			>
 				<span class="sr-only">Open user menu</span>
-				<DefaultProfilePictureIcon />
+				<DefaultProfilePictureIcon/>
 			</button>
 			<div
 				class="z-50 hidden my-4 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 absolute right-4 top-12"
@@ -103,19 +103,19 @@ function ProfileMenuItem(props: { href: string; text: string }) {
 
 export function Navbar() {
 	return (
-		<div class="w-full bg-background-100 m-0 text-text-950 text-center flex flex-col">
+		<div class="bg-background-100 m-0 text-text-950 text-center flex flex-col min-w-[370px] md:min-w-[780px]">
 			<nav class="bg-secondary text-text">
-				<div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
+				<div class="max-w-full flex flex-wrap items-center justify-between mx-auto p-4 min-w-60">
 					<A
 						href="/"
 						class="flex items-center space-x-3 rtl:space-x-reverse"
 					>
 						<img
 							src="src-tauri\icons\Square284x284Logo.png"
-							class="h-8"
+							class="size-8 lg:size-20 md:size-14 transition-all duration-300 ease-in-out"
 							alt="MyAttendance Logo"
 						/>
-						<span class="self-center text-2xl font-semibold whitespace-nowrap text-text">
+						<span class="self-center text-2xl md:text-4xl lg:text-6xl font-semibold whitespace-nowrap text-text transition-all duration-300 ease-in-out">
 							MyAttendance
 						</span>
 					</A>
@@ -157,7 +157,7 @@ function NavMenuItem(props: { href: string; text: string }) {
 		<li>
 			<A
 				href={props.href}
-				class="block py-2 px-3 text-white rounded md:bg-background-300 md:p-2 hover:bg-primary-800 hover:text-text"
+				class="block py-2 px-3 text-white rounded md:bg-primary-700 md:p-2 hover:bg-primary-800 hover:text-text w-full"
 			>
 				{props.text}
 			</A>

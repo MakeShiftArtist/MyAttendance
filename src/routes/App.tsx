@@ -12,7 +12,7 @@ const NotFoundPage = lazy(() => import("./NotFound"));
 const StudentsPage = lazy(() => import("./Students"));
 
 const Layout = (Page: Component) => {
-	return (
+	return () => (
 		<>
 			<Navbar />
 			<Page />
@@ -34,12 +34,12 @@ function App() {
 
 	return (
 		<Router>
-			<Route path="/" component={() => Layout(Dashboard)} />
-			<Route path="/students" component={() => Layout(StudentsPage)} />
-			<Route path="/login" component={() => Layout(LoginPage)} />
-			<Route path="/signup" component={() => Layout(SignUpPage)} />
-			<Route path="/logout" component={() => Layout(LogoutPage)} />
-			<Route path="*404" component={() => Layout(NotFoundPage)} />
+			<Route path="/" component={Layout(Dashboard)} />
+			<Route path="/students" component={Layout(StudentsPage)} />
+			<Route path="/login" component={Layout(LoginPage)} />
+			<Route path="/signup" component={Layout(SignUpPage)} />
+			<Route path="/logout" component={Layout(LogoutPage)} />
+			<Route path="*404" component={Layout(NotFoundPage)} />
 		</Router>
 	);
 }

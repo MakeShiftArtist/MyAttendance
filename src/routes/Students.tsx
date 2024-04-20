@@ -6,7 +6,7 @@ export function StudentsPage() {
 			<div class="flex flex-col w-full h-full bg-background-100 text-text-950">
 				<main class="flex min-h-[calc(100vh_-_theme(spacing.16))] flex-1 flex-col gap-4 p-4 md:gap-8 md:p-10">
 					<div class="flex items-center justify-between">
-						<h1 class="text-2xl font-bold">Students</h1>
+						<h1 class="text-2xl font-bold md:text-3xl lg:text-4xl">Students</h1>
 						<button class="bg-primary-300 hover:bg-primary-400 inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-9 rounded-md px-3">
 							<NewItemIcon />
 							Add Student
