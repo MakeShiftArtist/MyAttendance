@@ -64,10 +64,10 @@ export function UserMenu() {
 				}}
 			>
 				<span class="sr-only">Open user menu</span>
-				<DefaultProfilePictureIcon/>
+				<DefaultProfilePictureIcon />
 			</button>
 			<div
-				class="z-50 hidden my-4 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 absolute right-4 top-12"
+				class="z-50 hidden my-4 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow dark:bg-gray-700 dark:divide-gray-600 absolute right-4 top-20"
 				id="user-dropdown"
 			>
 				<div class="px-4 py-3">
@@ -103,8 +103,8 @@ function ProfileMenuItem(props: { href: string; text: string }) {
 
 export function Navbar() {
 	return (
-		<div class="bg-background-100 m-0 text-text-950 text-center flex flex-col min-w-[370px] md:min-w-[780px]">
-			<nav class="bg-secondary text-text">
+		<div class="m-0 text-text-950 text-center flex flex-col min-w-[330px] md:min-w-[780px]">
+			<nav>
 				<div class="max-w-full flex flex-wrap items-center justify-between mx-auto p-4 min-w-60">
 					<A
 						href="/"
@@ -112,10 +112,10 @@ export function Navbar() {
 					>
 						<img
 							src="src-tauri\icons\Square284x284Logo.png"
-							class="size-8 lg:size-20 md:size-14 transition-all duration-300 ease-in-out"
+							class="size-[clamp(2rem,5vw,4rem)] transition-all duration-300 ease-in-out"
 							alt="MyAttendance Logo"
 						/>
-						<span class="self-center text-2xl md:text-4xl lg:text-6xl font-semibold whitespace-nowrap text-text transition-all duration-300 ease-in-out">
+						<span class="self-center text-[clamp(1.5rem,4vw,4rem)] font-semibold whitespace-nowrap">
 							MyAttendance
 						</span>
 					</A>
@@ -141,7 +141,7 @@ export function Navbar() {
 						class="items-center justify-between hidden w-full md:flex md:w-auto md:order-1"
 						id="navbar-user"
 					>
-						<ul class="flex flex-col font-medium p-1 md:p-1 border rounded-lg md:space-x-4 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0">
+						<ul class="flex flex-col font-medium p-1 border rounded-lg md:space-x-4 rtl:space-x-reverse md:flex-row md:mt-0 md:border-0">
 							<NavMenuItem href="/" text="Home" />
 							<NavMenuItem href="/attendance" text="Attendance" />
 							<NavMenuItem href="/students" text="Students" />

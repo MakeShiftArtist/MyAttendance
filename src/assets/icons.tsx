@@ -68,7 +68,9 @@ export function DefaultProfilePictureIcon(props: JSX.IntrinsicElements["svg"]) {
 			xmlns="http://www.w3.org/2000/svg"
 			viewBox="0 0 32 32"
 			{...props}
-			class={"w-9 h-9 fill-accent-300 hover:border-spacing-6 hover:border hover:rounded-full hover:fill-accent-400 hover:border-primary-100 lg:size-20 md:size-14"}
+			class={
+				"size-[clamp(2rem,5vw,4.5rem)] fill-accent-300 hover:border-spacing-6 hover:border hover:rounded-full hover:fill-accent-400 hover:border-primary-100"
+			}
 		>
 			<title>ProfileIcon</title>
 			<circle cx="16" cy="16" r="16" fill="" />

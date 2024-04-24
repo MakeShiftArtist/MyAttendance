@@ -14,7 +14,9 @@ const StudentsPage = lazy(() => import("./Students"));
 const Layout = (Page: Component) => {
 	return () => (
 		<>
-			<Navbar />
+			<header>
+				<Navbar />
+			</header>
 			<Page />
 		</>
 	);
