@@ -10,6 +10,7 @@ import { Button } from "../components/Buttons.tsx";
 export function LoginPage() {
 	const [email, setEmail] = createSignal("");
 	const [password, setPassword] = createSignal("");
+	const [showPassword, setShowPassword] = createSignal(false);
 	const navigate = useNavigate();
 
 	const auth = useSupabaseAuth();
@@ -39,7 +40,7 @@ export function LoginPage() {
 
 	return (
 		<div class="bg-background text-text">
-			<Card color="bg-secondary">
+			<Card>
 				<Title>Login</Title>
 				<form onSubmit={SUBMIT} class="flex flex-col">
 					<label for="email">
@@ -57,7 +58,7 @@ export function LoginPage() {
 						<br />
 					</label>
 					<TextInput
-						type="password"
+						type={showPassword() ? "text" : "password"}
 						name="password"
 						placeholder="Enter password"
 						onInput={(e) => setPassword(e.currentTarget.value)}

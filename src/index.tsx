@@ -5,9 +5,10 @@ import "./styles.css";
 import App from "./routes/App";
 import { SupabaseProvider } from "solid-supabase";
 import { createClient } from "@supabase/supabase-js";
+import { Database } from "./database/types";
 
 // console.log(import.meta.env);
-export const client = createClient(
+export const client = createClient<Database>(
 	import.meta.env["VITE_SUPABASE_URL"]!,
 	import.meta.env["VITE_SUPABASE_KEY"]!
 );

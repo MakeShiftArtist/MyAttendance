@@ -1,80 +1,63 @@
+import { For, createResource } from "solid-js";
 import { DeleteItemIcon, EditItemIcon, NewItemIcon } from "../assets/icons";
+import { useSupabase } from "solid-supabase";
+import Card from "../components/Card";
+import { Database } from "../database/types";
 
 export function StudentsPage() {
+	const supabase = useSupabase<Database>();
+	const [students] = createResource(async () => {
+		const { data, error } = await supabase.from("students").select("*");
+		// .returns<Database["public"]["Tables"]["students"]["Row"]>();
+		if (error) {
+			console.error("error", error);
+		}
+		return data;
+	});
+
 	return (
 		<>
 			<div class="flex flex-col w-full h-full bg-background-100 text-text-950">
-				<main class="flex min-h-[calc(100vh_-_theme(spacing.16))] flex-1 flex-col gap-4 p-4 md:gap-8 md:p-10">
+				<main class="flex flex-1 flex-col gap-4 p-4 md:gap-8 md:p-10">
 					<div class="flex items-center justify-between">
-						<h1 class="text-2xl font-bold md:text-3xl lg:text-4xl">Students</h1>
-						<button class="bg-primary-300 hover:bg-primary-400 inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-9 rounded-md px-3">
+						<h1 class="text-2xl font-bold md:text-3xl lg:text-4xl">
+							Students
+						</h1>
+						<button class="bg-primary-400 hover:bg-primary-500 inline-flex items-center justify-center whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-9 rounded-md px-3">
 							<NewItemIcon />
 							Add Student
 						</button>
 					</div>
-					<div class="border-2 shadow-sm rounded-lg border-primary-800 bg-background-300">
+					<Card>
 						<div class="relative w-full overflow-auto">
-							<table class="w-full caption-bottom text-sm">
+							<table class="w-full caption-bottom text-sm grid-cols-4 grid-flow-row">
 								<thead class="[&amp;_tr]:border-b">
-									<tr class="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
-										<th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground [&amp;:has([role=checkbox])]:pr-0 text-lg">
-											Name
-										</th>
-										<th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground [&amp;:has([role=checkbox])]:pr-0 text-lg">
-											Email
-										</th>
-										<th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground [&amp;:has([role=checkbox])]:pr-0 text-lg">
-											Grade
-										</th>
-										<th class="h-12 px-4 text-left align-middle font-medium text-muted-foreground [&amp;:has([role=checkbox])]:pr-0 text-lg">
-											Class
-										</th>
-										<th class="h-12 px-4 align-middle font-medium text-muted-foreground [&amp;:has([role=checkbox])]:pr-0 text-right text-lg">
+									<tr class="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted text-left">
+										<StudentTableHeader title="Student Name" />
+										<StudentTableHeader title="Student ID" />
+										<StudentTableHeader title="Email" />
+										<th class="text-[clamp(1.5rem,2.5vw,2.5rem)] px-4 align-right font-medium text-muted-foreground [&amp;:has([role=checkbox])]:pr-0 min-w-4 max-w-fit">
 											Actions
 										</th>
 									</tr>
 								</thead>
 								<tbody class="[&amp;_tr:last-child]:border-0">
-									<tr class="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
-										<td class="p-4 align-middle [&amp;:has([role=checkbox])]:pr-0 font-medium">
-											John Doe
-										</td>
-										<td class="p-4 align-middle [&amp;:has([role=checkbox])]:pr-0">
-											john@example.com
-										</td>
-										<td class="p-4 align-middle [&amp;:has([role=checkbox])]:pr-0">
-											A
-										</td>
-										<td class="p-4 align-middle [&amp;:has([role=checkbox])]:pr-0">
-											Math 101
-										</td>
-										<td class="p-4 align-middle [&amp;:has([role=checkbox])]:pr-0 text-right">
-											<EditButton />
-											<DeleteButton />
-										</td>
-									</tr>
-									<tr class="border-b-0 transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
-										<td class="p-4 align-middle [&amp;:has([role=checkbox])]:pr-0 font-medium">
-											Jane Smith
-										</td>
-										<td class="p-4 align-middle [&amp;:has([role=checkbox])]:pr-0">
-											jane@example.com
-										</td>
-										<td class="p-4 align-middle [&amp;:has([role=checkbox])]:pr-0">
-											B+
-										</td>
-										<td class="p-4 align-middle [&amp;:has([role=checkbox])]:pr-0">
-											English 201
-										</td>
-										<td class="p-4 align-middle [&amp;:has([role=checkbox])]:pr-0 text-right">
-											<EditButton />
-											<DeleteButton />
-										</td>
-									</tr>
+									<For
+										each={
+											students() as unknown as readonly any[]
+										}
+										fallback={
+											<p class="text-lg">Loading...</p>
+										}
+									>
+										{(student) => (
+											<StudentItem student={student} />
+										)}
+									</For>
 								</tbody>
 							</table>
 						</div>
-					</div>
+					</Card>
 				</main>
 			</div>
 		</>
@@ -82,6 +65,36 @@ export function StudentsPage() {
 }
 
 export default StudentsPage;
+
+function StudentTableHeader(props: { title: string }) {
+	return (
+		<th class="text-[clamp(1.5rem,2.5vw,2.5rem)] px-4 align-middle font-medium text-muted-foreground [&amp;:has([role=checkbox])]:pr-0 min-w-4 max-w-fit">
+			{props.title}
+		</th>
+	);
+}
+
+function StudentItem(props: {
+	student: Database["public"]["Tables"]["students"]["Row"];
+}) {
+	return (
+		<tr class="border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted">
+			<td class="p-4 text-left align-middle [&amp;:has([role=checkbox])]:pr-0 font-medium">
+				{props.student.student_name}
+			</td>
+			<td class="p-4 text-left align-middle [&amp;:has([role=checkbox])]:pr-0">
+				{props.student.student_id}
+			</td>
+			<td class="p-4 text-left align-middle [&amp;:has([role=checkbox])]:pr-0">
+				{props.student.email}
+			</td>
+			<td class="p-4 align-middle [&amp;:has([role=checkbox])]:pr-0 text-right flex gap-1 justify-end">
+				<EditButton />
+				<DeleteButton />
+			</td>
+		</tr>
+	);
+}
 
 function EditButton() {
 	return (

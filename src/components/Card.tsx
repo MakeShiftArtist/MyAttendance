@@ -1,16 +1,9 @@
 import { JSX } from "solid-js/jsx-runtime";
 
-function Card(props: { children: JSX.Element; color?: string }) {
-	if (!props.color) {
-		props.color = "bg-gray-100";
-	}
+function Card(props: { children: JSX.Element }) {
 	return (
-		<div class="flex flex-col items-center justify-center h-screen">
-			<div
-				class={`${props.color} w-full max-w-md rounded-lg shadow-md p-6`}
-			>
-				{props.children}
-			</div>
+		<div class="bg-background-700 dark:bg-background-200 rounded-lg p-4 shadow-background-300 shadow-md min-w-fit">
+			{props.children}
 		</div>
 	);
 }

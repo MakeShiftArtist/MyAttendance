@@ -1,39 +1,47 @@
-import { For } from "solid-js";
+import { For, createResource } from "solid-js";
+import Card from "../components/Card";
+import { useSupabase } from "solid-supabase";
+import { Database } from "../database/types";
 
 export function Dashboard() {
+	const supabase = useSupabase<Database>();
+
+	const [students] = createResource(async () => {
+		const { data, error } = await supabase
+			.from("students")
+			.select("*")
+			.returns<Database["public"]["Tables"]["students"]["Row"]>();
+		if (error) {
+			console.error("error", error);
+		}
+		return data;
+	});
 	return (
 		<>
-			<div class="flex flex-col h-screen">
+			<div class="flex flex-col">
 				<main class="flex-1 p-6 space-y-6">
 					<section>
 						<h2 class="text-2xl font-bold mb-4">
 							Attendance Summary
 						</h2>
 						<div class="grid grid-cols-4 gap-4">
-							<div class="bg-background-700 dark:bg-background-200 rounded-lg p-4 shadow">
-								<h3 class="text-lg font-bold mb-2">
-									Total Students
-								</h3>
-								d<p class="text-4xl font-bold">245</p>
-							</div>
-							<div class="bg-background-700 dark:bg-background-200 rounded-lg p-4 shadow">
-								<h3 class="text-lg font-bold mb-2">
-									Present Today
-								</h3>
-								<p class="text-4xl font-bold">187</p>
-							</div>
-							<div class="bg-background-700 dark:bg-background-200 rounded-lg p-4 shadow">
-								<h3 class="text-lg font-bold mb-2">
-									Absent Today
-								</h3>
-								<p class="text-4xl font-bold">58</p>
-							</div>
-							<div class="bg-background-700 dark:bg-background-200 rounded-lg p-4 shadow">
-								<h3 class="text-lg font-bold mb-2">
-									Attendance Rate
-								</h3>
-								<p class="text-4xl font-bold">76%</p>
-							</div>
+							<DashboardSummaryCard
+								title="Total Students"
+								value="245"
+							/>
+							<DashboardSummaryCard
+								title="Present Today"
+								value="187"
+							/>
+
+							<DashboardSummaryCard
+								title="Absent Today"
+								value="58"
+							/>
+							<DashboardSummaryCard
+								title="Attendance Rate"
+								value="76%"
+							/>
 						</div>
 					</section>
 					<section>
@@ -194,6 +202,15 @@ export enum AttendanceStatus {
 	ABSENT = "Absent",
 	EXCUSED = "Excused",
 	OTHER = "Other",
+}
+
+function DashboardSummaryCard(props: { title: string; value: string }) {
+	return (
+		<Card>
+			<h3 class="text-lg font-bold mb-2">{props.title}</h3>
+			<p class="text-4xl font-bold">{props.value}</p>
+		</Card>
+	);
 }
 
 function AttendanceRecord(props: {
