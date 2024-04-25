@@ -5,7 +5,8 @@ import Card from "../components/Card";
 import { Database } from "../database/types";
 
 export function StudentsPage() {
-	const supabase = useSupabase<Database>();
+	const supabase = useSupabase();
+
 	const [students] = createResource(async () => {
 		const { data, error } = await supabase.from("students").select("*");
 		// .returns<Database["public"]["Tables"]["students"]["Row"]>();
