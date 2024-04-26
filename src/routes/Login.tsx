@@ -1,16 +1,16 @@
 import { SignInWithPasswordCredentials } from "@supabase/supabase-js";
-import { useSupabaseAuth } from "solid-supabase";
-import Card from "../components/Card.tsx";
+import { useSupabaseAuth } from "@client";
+import Card from "@components/Card.tsx";
 import { createSignal } from "solid-js";
 import { useNavigate } from "@solidjs/router";
-import { TextInput } from "../components/TextInput.tsx";
-import { Title } from "../components/Title.tsx";
-import { Button } from "../components/Buttons.tsx";
+import { TextInput } from "@components/TextInput.tsx";
+import { Title } from "@components/Title.tsx";
+import { Button } from "@components/Buttons.tsx";
 
 export function LoginPage() {
 	const [email, setEmail] = createSignal("");
 	const [password, setPassword] = createSignal("");
-	const [showPassword, setShowPassword] = createSignal(false);
+	const [showPassword, _setShowPassword] = createSignal(false);
 	const navigate = useNavigate();
 
 	const auth = useSupabaseAuth();

@@ -1,16 +1,22 @@
 import { For, createResource } from "solid-js";
-import Card from "../components/Card";
-import { useSupabase } from "solid-supabase";
-import { Database } from "../database/types";
+import Card from "@components/Card";
+import { useSupabase } from "@client";
 
 export function Dashboard() {
-	const supabase = useSupabase<Database>();
+	const supabase = useSupabase();
 
 	const [students] = createResource(async () => {
-		const { data, error } = await supabase
+		const { data, error, count } = await supabase
 			.from("students")
-			.select("*")
-			.returns<Database["public"]["Tables"]["students"]["Row"]>();
+			.select("*", { count: "exact" });
+		if (error) {
+			console.error("error", error);
+		}
+		return { data, count };
+	});
+
+	const [classes] = createResource(async () => {
+		const { data, error } = await supabase.from("classes").select("*");
 		if (error) {
 			console.error("error", error);
 		}
@@ -27,7 +33,7 @@ export function Dashboard() {
 						<div class="grid grid-cols-4 gap-4">
 							<DashboardSummaryCard
 								title="Total Students"
-								value="245"
+								value={`${students()?.count ?? 0}`}
 							/>
 							<DashboardSummaryCard
 								title="Present Today"
@@ -51,15 +57,15 @@ export function Dashboard() {
 						<div class="bg-background-700 dark:bg-background-200 rounded-lg p-4 shadow overflow-x-auto">
 							<table class="w-full">
 								<thead>
-									<tr class="bg-gray-200 dark:bg-background-300">
+									<tr class="bg-background-300">
 										<th class="px-4 py-2 text-center">
 											Student
 										</th>
 										<th class="px-4 py-2 text-center">
-											Class
+											Student ID
 										</th>
 										<th class="px-4 py-2 text-center">
-											Attendance
+											Status
 										</th>
 										<th class="px-4 py-2 text-center">
 											Last Marked
@@ -107,8 +113,12 @@ export function Dashboard() {
 											id="class"
 											class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm text-text-50"
 										>
-											<For each={["Devers", "Branch"]}>
-												{(c) => <option>{c}</option>}
+											<For each={classes()}>
+												{(c) => (
+													<option>
+														{c.class_name}
+													</option>
+												)}
 											</For>
 										</select>
 									</div>
@@ -152,9 +162,13 @@ export function Dashboard() {
 											id="class"
 											class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm text-text-50"
 										>
-											<option>Grade 10A</option>
-											<option>Grade 10B</option>
-											<option>Grade 11A</option>
+											<For each={classes()}>
+												{(c) => (
+													<option>
+														{c.class_name}
+													</option>
+												)}
+											</For>
 										</select>
 									</div>
 									<div>

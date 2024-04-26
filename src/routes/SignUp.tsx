@@ -1,9 +1,9 @@
 import { createSignal } from "solid-js";
 import { useSupabaseAuth } from "solid-supabase";
-import { TextInput } from "../components/TextInput";
-import Card from "../components/Card";
-import { Title } from "../components/Title";
-import { Button } from "../components/Buttons";
+import { TextInput } from "@components/TextInput";
+import Card from "@components/Card";
+import { Title } from "@components/Title";
+import { Button } from "@components/Buttons";
 import { useNavigate } from "@solidjs/router";
 
 export function SignUpPage() {

@@ -5,7 +5,7 @@ import "./styles.css";
 import App from "./routes/App";
 import { SupabaseProvider } from "solid-supabase";
 import { createClient } from "@supabase/supabase-js";
-import { Database } from "./database/types";
+import { Database } from "@database";
 
 // console.log(import.meta.env);
 export const client = createClient<Database>(

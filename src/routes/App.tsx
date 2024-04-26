@@ -1,5 +1,5 @@
 import { Router, Route } from "@solidjs/router";
-import { useSupabase } from "solid-supabase";
+import { useSupabase } from "../database/client";
 import { Config } from "../state/config";
 import { Navbar } from "../components/Navbar";
 import { Component, lazy } from "solid-js";
@@ -24,9 +24,8 @@ const Layout = (Page: Component) => {
 
 function App() {
 	// Set themes
-	const root = document.getElementById("root")!;
 	const currentTheme = Config.getTheme();
-	root.classList.add(currentTheme);
+	document.documentElement.classList.add(currentTheme);
 
 	const supabase = useSupabase();
 
