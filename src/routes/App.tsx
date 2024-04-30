@@ -1,7 +1,7 @@
 import { Router, Route } from "@solidjs/router";
-import { useSupabase } from "../database/client";
+import { useSupabase } from "@client";
 import { Config } from "../state/config";
-import { Navbar } from "../components/Navbar";
+import { Navbar } from "@components/Navbar";
 import { Component, lazy } from "solid-js";
 import { LogoutPage } from "./Logout";
 

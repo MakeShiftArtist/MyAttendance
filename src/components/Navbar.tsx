@@ -1,6 +1,6 @@
 import { A } from "@solidjs/router";
 import { createResource } from "solid-js";
-import { useSupabaseAuth } from "solid-supabase";
+import { useSupabaseAuth } from "@client";
 import { DefaultProfilePictureIcon, HamburgerMenu } from "../assets/icons";
 
 export function Menu() {

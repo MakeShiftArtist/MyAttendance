@@ -54,7 +54,7 @@ export function Dashboard() {
 						<h2 class="text-xl font-bold mb-4">
 							Student Attendance Records
 						</h2>
-						<div class="bg-background-700 dark:bg-background-200 rounded-lg p-4 shadow overflow-x-auto">
+						<Card>
 							<table class="w-full">
 								<thead>
 									<tr class="bg-background-300">
@@ -93,14 +93,14 @@ export function Dashboard() {
 									/>
 								</tbody>
 							</table>
-						</div>
+						</Card>
 					</section>
 					<div class="grid grid-cols-2 gap-6">
 						<section>
 							<h2 class="text-2xl font-bold mb-4">
 								Take Attendance
 							</h2>
-							<div class="bg-background-200 rounded-lg p-4 shadow">
+							<Card>
 								<form class="space-y-4">
 									<div>
 										<label
@@ -143,13 +143,13 @@ export function Dashboard() {
 										Take Attendance
 									</button>
 								</form>
-							</div>
+							</Card>
 						</section>
 						<section>
 							<h2 class="text-2xl font-bold mb-4">
 								Attendance Reports
 							</h2>
-							<div class="bg-background-200 rounded-lg p-4 shadow">
+							<Card>
 								<form class="space-y-4">
 									<div>
 										<label
@@ -199,7 +199,7 @@ export function Dashboard() {
 										Generate Report
 									</button>
 								</form>
-							</div>
+							</Card>
 						</section>
 					</div>
 				</main>
