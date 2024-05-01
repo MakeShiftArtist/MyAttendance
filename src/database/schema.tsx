@@ -9,6 +9,48 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      attendance: {
+        Row: {
+          class_id: number | null
+          created_at: string
+          id: number
+          mark_timestamp: string | null
+          status: Database["public"]["Enums"]["attendance_status"] | null
+          student_id: number | null
+        }
+        Insert: {
+          class_id?: number | null
+          created_at?: string
+          id?: number
+          mark_timestamp?: string | null
+          status?: Database["public"]["Enums"]["attendance_status"] | null
+          student_id?: number | null
+        }
+        Update: {
+          class_id?: number | null
+          created_at?: string
+          id?: number
+          mark_timestamp?: string | null
+          status?: Database["public"]["Enums"]["attendance_status"] | null
+          student_id?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "attendance_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_student_id_fkey"
+            columns: ["student_id"]
+            isOneToOne: false
+            referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       classes: {
         Row: {
           absent_time: number | null
@@ -136,7 +178,13 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      attendance_status:
+        | "present"
+        | "late"
+        | "absent"
+        | "excused"
+        | "other"
+        | "pending"
     }
     CompositeTypes: {
       [_ in never]: never
