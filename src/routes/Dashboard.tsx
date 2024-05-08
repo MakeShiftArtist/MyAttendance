@@ -1,27 +1,90 @@
-import { For, createResource } from "solid-js";
+import {
+	For,
+	createResource,
+	createSignal,
+	onCleanup,
+	onMount,
+} from "solid-js";
 import Card from "@components/Card";
 import { useSupabase } from "@client";
+import { Database } from "@database";
 
 export function Dashboard() {
 	const supabase = useSupabase();
 
-	const [students] = createResource(async () => {
+	const [totalStudents, setTotalStudents] = createSignal(0);
+
+	const [presentToday, setPresentToday] = createSignal(0);
+
+	const [absentToday, setAbsentToday] = createSignal(0);
+
+	const [attendanceRate, setAttendanceRate] = createSignal(0);
+
+	const [classNames, setClassNames] = createSignal<string[]>([]);
+
+	onMount(async () => {
 		const { data, error, count } = await supabase
 			.from("students")
 			.select("*", { count: "exact" });
+
 		if (error) {
 			console.error("error", error);
 		}
+
+		setTotalStudents(count || 0);
 		return { data, count };
 	});
 
-	const [classes] = createResource(async () => {
+	onMount(async () => {
 		const { data, error } = await supabase.from("classes").select("*");
 		if (error) {
 			console.error("error", error);
 		}
+
+		setClassNames(data?.map((c) => c.class_name) ?? []);
 		return data;
 	});
+
+	onCleanup(() => {
+		localStorage.setItem("totalStudents", totalStudents().toString());
+		localStorage.setItem("presentToday", presentToday().toString());
+		localStorage.setItem("absentToday", absentToday().toString());
+		localStorage.setItem("attendanceRate", attendanceRate().toString());
+	});
+
+	const [attendance] = createResource(async () => {
+		const { data, error } = await supabase.from("attendance").select(`
+			status,
+			mark_timestamp,
+			students(student_name),
+			classes(class_name)
+			`);
+		if (error) {
+			console.error("error", error);
+		}
+		setPresentToday(
+			data?.filter((a) => a.status === "present").length ??
+				parseInt(localStorage.getItem("presentToday") ?? "0") ??
+				0
+		);
+
+		setAbsentToday(
+			data?.reduce(
+				(total, a) => total + (a.status === "absent" ? 1 : 0),
+				0
+			) ??
+				parseInt(localStorage.getItem("absentToday") ?? "0") ??
+				0
+		);
+
+		setAttendanceRate(
+			totalStudents()
+				? Math.floor((10000 * presentToday()) / totalStudents()) / 100
+				: 0
+		);
+		return data;
+	});
+
 	return (
 		<>
 			<div class="flex flex-col">
@@ -30,23 +93,23 @@ export function Dashboard() {
 						<h2 class="text-2xl font-bold mb-4">
 							Attendance Summary
 						</h2>
-						<div class="grid grid-cols-4 gap-4">
+						<div class="grid grid-cols-4 gap-4 overflow-auto">
 							<DashboardSummaryCard
 								title="Total Students"
-								value={`${students()?.count ?? 0}`}
+								value={`${totalStudents()}`}
 							/>
 							<DashboardSummaryCard
 								title="Present Today"
-								value="187"
+								value={`${presentToday()}`}
 							/>
 
 							<DashboardSummaryCard
 								title="Absent Today"
-								value="58"
+								value={`${absentToday()}`}
 							/>
 							<DashboardSummaryCard
 								title="Attendance Rate"
-								value="76%"
+								value={`${attendanceRate()}%`}
 							/>
 						</div>
 					</section>
@@ -73,24 +136,18 @@ export function Dashboard() {
 									</tr>
 								</thead>
 								<tbody>
-									<AttendanceRecord
-										student="John Doe"
-										class="Devers"
-										status={AttendanceStatus.PRESENT}
-										date={new Date()}
-									/>
-									<AttendanceRecord
-										student="Jane Doe"
-										class="Branch"
-										status={AttendanceStatus.LATE}
-										date={new Date()}
-									/>
-									<AttendanceRecord
-										student="Bob Smith"
-										class="Devers"
-										status={AttendanceStatus.ABSENT}
-										date={new Date()}
-									/>
+									<For each={attendance()}>
+										{(a) => (
+											<AttendanceRecord
+												student={
+													a.students?.student_name!
+												}
+												class={a.classes?.class_name!}
+												status={a.status!}
+												date={a.mark_timestamp!}
+											/>
+										)}
+									</For>
 								</tbody>
 							</table>
 						</Card>
@@ -113,11 +170,9 @@ export function Dashboard() {
 											id="class"
 											class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm text-text-50"
 										>
-											<For each={classes()}>
-												{(c) => (
-													<option>
-														{c.class_name}
-													</option>
+											<For each={classNames()}>
+												{(name) => (
+													<option>{name}</option>
 												)}
 											</For>
 										</select>
@@ -162,11 +217,9 @@ export function Dashboard() {
 											id="class"
 											class="block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm text-text-50"
 										>
-											<For each={classes()}>
-												{(c) => (
-													<option>
-														{c.class_name}
-													</option>
+											<For each={classNames()}>
+												{(name) => (
+													<option>{name}</option>
 												)}
 											</For>
 										</select>
@@ -210,13 +263,7 @@ export function Dashboard() {
 
 export default Dashboard;
 
-export enum AttendanceStatus {
-	PRESENT = "Present",
-	LATE = "Late",
-	ABSENT = "Absent",
-	EXCUSED = "Excused",
-	OTHER = "Other",
-}
+export type AttendanceStatus = Database["public"]["Enums"]["attendance_status"];
 
 function DashboardSummaryCard(props: { title: string; value: string }) {
 	return (
@@ -227,29 +274,29 @@ function DashboardSummaryCard(props: { title: string; value: string }) {
 	);
 }
 
+// Define a function to determine the color class based on the status
+const getStatusColorClass = (status: AttendanceStatus) => {
+	switch (status) {
+		case "present":
+			return "text-green-500";
+		case "late":
+			return "text-yellow-500";
+		case "absent":
+			return "text-red-500";
+		case "excused":
+			return "text-blue-500";
+		case "other":
+		default:
+			return "text-gray-500";
+	}
+};
+
 function AttendanceRecord(props: {
 	student: string;
 	class: string;
 	status: AttendanceStatus;
-	date: Date;
+	date: string;
 }) {
-	// Define a function to determine the color class based on the status
-	const getStatusColorClass = (status: AttendanceStatus) => {
-		switch (status) {
-			case AttendanceStatus.PRESENT:
-				return "text-green-500";
-			case AttendanceStatus.LATE:
-				return "text-yellow-500";
-			case AttendanceStatus.ABSENT:
-				return "text-red-500";
-			case AttendanceStatus.EXCUSED:
-				return "text-blue-500";
-			case AttendanceStatus.OTHER:
-			default:
-				return "text-gray-500";
-		}
-	};
-
 	// Use the function to get the appropriate color class
 	const statusColorClass = getStatusColorClass(props.status);
 
@@ -258,7 +305,9 @@ function AttendanceRecord(props: {
 			<td class="px-4 py-2">{props.student}</td>
 			<td class="px-4 py-2">{props.class}</td>
 			<td class={`px-4 py-2 ${statusColorClass}`}>{props.status}</td>
-			<td class="px-4 py-2">{props.date.toLocaleString()}</td>
+			<td class="px-4 py-2">
+				{new Date(props.date).toLocaleDateString()}
+			</td>
 		</tr>
 	);
 }

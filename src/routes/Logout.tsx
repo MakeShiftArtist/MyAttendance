@@ -7,3 +7,5 @@ export function LogoutPage() {
 		</div>
 	);
 }
+
+export default LogoutPage;
