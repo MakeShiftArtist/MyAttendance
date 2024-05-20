@@ -42,7 +42,7 @@ export function UserMenu() {
 
 	const [email] = createResource(async () => {
 		const user = await auth.getUser();
-		if (user.data.user?.email) {
+		if (typeof user.data.user?.email === "string") {
 			return user.data.user.email;
 		}
 		return null;
@@ -81,7 +81,7 @@ export function UserMenu() {
 				<ul class="py-2" aria-labelledby="user-menu-button ">
 					<ProfileMenuItem href="/profile" text="Profile" />
 					<ProfileMenuItem href="/settings" text="Settings" />
-					<ProfileMenuItem href="/logout" text="Log Out" />
+					<ProfileMenuItem href="/login" text="Log Out" />
 				</ul>
 			</div>
 		</>

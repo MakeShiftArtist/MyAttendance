@@ -15,24 +15,30 @@ export type Database = {
           created_at: string
           id: number
           mark_timestamp: string | null
+          notes: string | null
           status: Database["public"]["Enums"]["attendance_status"] | null
           student_id: number | null
+          user_id: string
         }
         Insert: {
           class_id?: number | null
           created_at?: string
           id?: number
           mark_timestamp?: string | null
+          notes?: string | null
           status?: Database["public"]["Enums"]["attendance_status"] | null
           student_id?: number | null
+          user_id?: string
         }
         Update: {
           class_id?: number | null
           created_at?: string
           id?: number
           mark_timestamp?: string | null
+          notes?: string | null
           status?: Database["public"]["Enums"]["attendance_status"] | null
           student_id?: number | null
+          user_id?: string
         }
         Relationships: [
           {
@@ -47,6 +53,13 @@ export type Database = {
             columns: ["student_id"]
             isOneToOne: false
             referencedRelation: "students"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "attendance_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
             referencedColumns: ["id"]
           },
         ]
@@ -140,6 +153,7 @@ export type Database = {
           created_at: string
           email: string
           id: number
+          notes: string | null
           student_id: string
           student_name: string
           user_id: string
@@ -148,6 +162,7 @@ export type Database = {
           created_at?: string
           email?: string
           id?: number
+          notes?: string | null
           student_id: string
           student_name: string
           user_id: string
@@ -156,6 +171,7 @@ export type Database = {
           created_at?: string
           email?: string
           id?: number
+          notes?: string | null
           student_id?: string
           student_name?: string
           user_id?: string
